@@ -24,7 +24,7 @@ final class PasswordResetTest extends TestCase
         $this->get(route('password.request'))
             ->assertOk()
             ->assertViewIs('auth.passwords.email')
-            ->assertSee('Password Request'.config('ui.page.title'))
+            ->assertSee('Password Request' . config('ui.page.title'))
             ->assertSee('Send Password Reset Link');
     }
 
@@ -63,7 +63,7 @@ final class PasswordResetTest extends TestCase
         $this->get(route('password.reset', ['token' => Str::random(40), 'email' => 'user@example.com']))
             ->assertOk()
             ->assertViewIs('auth.passwords.reset')
-            ->assertSee('Reset Password'.config('ui.page.title'))
+            ->assertSee('Reset Password' . config('ui.page.title'))
             ->assertSee('user@example.com');
     }
 

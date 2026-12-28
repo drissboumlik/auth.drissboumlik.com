@@ -117,7 +117,7 @@ final class OAuthServerTest extends TestCase
     {
         $client = $this->createPassportClient();
 
-        $response = $this->get('/oauth/authorize?'.http_build_query([
+        $response = $this->get('/oauth/authorize?' . http_build_query([
             'client_id' => $client->getKey(),
             'redirect_uri' => 'https://example.com/admin/oauth/callback',
             'response_type' => 'code',
@@ -134,7 +134,7 @@ final class OAuthServerTest extends TestCase
         $user = UserFactory::new()->create();
         $client = $this->createPassportClient();
 
-        $response = $this->actingAs($user)->get('/oauth/authorize?'.http_build_query([
+        $response = $this->actingAs($user)->get('/oauth/authorize?' . http_build_query([
             'client_id' => $client->getKey(),
             'redirect_uri' => 'https://example.com/admin/oauth/callback',
             'response_type' => 'code',
@@ -156,7 +156,7 @@ final class OAuthServerTest extends TestCase
         $user = UserFactory::new()->create();
         $client = $this->createPassportClient();
 
-        $response = $this->actingAs($user)->get('/oauth/authorize?'.http_build_query([
+        $response = $this->actingAs($user)->get('/oauth/authorize?' . http_build_query([
             'client_id' => $client->getKey(),
             'redirect_uri' => 'https://example.com/admin/oauth/callback',
             'response_type' => 'code',

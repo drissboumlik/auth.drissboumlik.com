@@ -25,7 +25,7 @@ final class LoginControllerTest extends TestCase
         $this->get(route('login'))
             ->assertOk()
             ->assertViewIs('auth.login')
-            ->assertSee('Login'.config('ui.page.title'))
+            ->assertSee('Login' . config('ui.page.title'))
             ->assertSee('Forgot password');
     }
 

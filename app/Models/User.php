@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use App\Models\Concerns\InteractsWithMedia;
@@ -20,7 +22,7 @@ use Laravel\Passport\HasApiTokens;
  * @property ?Carbon $created_at
  * @property ?Carbon $updated_at
  */
-class User extends Authenticatable implements OAuthenticatable
+final class User extends Authenticatable implements OAuthenticatable
 {
     use HasApiTokens, InteractsWithMedia, Notifiable;
 

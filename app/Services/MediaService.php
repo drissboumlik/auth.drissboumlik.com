@@ -63,7 +63,7 @@ final class MediaService
             $http = $this->attachFile($http, $this->files);
         }
 
-        $wsApiUrl = rtrim((string) config('properties.ws.url_api_internal'), '/').'/files';
+        $wsApiUrl = rtrim((string) config('properties.ws.url_api_internal'), '/') . '/files';
         $resp = $http->post($wsApiUrl, $this->params);
         if ($resp->failed()) {
             $error = $resp->json();
@@ -123,7 +123,7 @@ final class MediaService
             return $path;
         }
 
-        return rtrim((string) config('properties.ws.url_api'), '/').'/'.ltrim($path, '/');
+        return rtrim((string) config('properties.ws.url_api'), '/') . '/' . ltrim($path, '/');
     }
 
     public static function upload(UploadedFile|array $files, string $modelClass, int|string|array $modelIds, string $attribute, array $params, string $sendingHost, int $userId, bool $appendToAttribute = false): string

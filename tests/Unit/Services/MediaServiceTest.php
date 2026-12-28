@@ -39,7 +39,7 @@ final class MediaServiceTest extends TestCase
     public function single_file_upload_successful(): void
     {
         Http::fake([
-            config('properties.ws.url_api_internal').'/files' => Http::response([
+            config('properties.ws.url_api_internal') . '/files' => Http::response([
                 'data' => [['urls' => [
                     'original' => 'http://example.com/original_url',
                     'compressed' => 'http://example.com/compressed_url',
@@ -61,7 +61,7 @@ final class MediaServiceTest extends TestCase
     public function multiple_file_upload_successful(): void
     {
         Http::fake([
-            config('properties.ws.url_api_internal').'/files' => Http::response([
+            config('properties.ws.url_api_internal') . '/files' => Http::response([
                 'data' => [
                     ['urls' => [
                         'original' => 'http://example.com/original_url',
@@ -90,7 +90,7 @@ final class MediaServiceTest extends TestCase
     public function upload_failure_returns_null_and_logs_error(): void
     {
         Http::fake([
-            config('properties.ws.url_api_internal').'/files' => Http::response([
+            config('properties.ws.url_api_internal') . '/files' => Http::response([
                 'error' => 'Invalid API key.',
             ], Response::HTTP_UNAUTHORIZED),
         ]);
@@ -109,7 +109,7 @@ final class MediaServiceTest extends TestCase
     {
         config(['properties.ws.url_api' => 'http://example.com']);
         Http::fake([
-            config('properties.ws.url_api_internal').'/files' => Http::response([
+            config('properties.ws.url_api_internal') . '/files' => Http::response([
                 'data' => [['urls' => [
                     'original' => 'original_url',
                     'compressed' => 'compressed_url',

@@ -22,7 +22,7 @@ final class Media extends Model
 
     public static function findOrCreateFromUrls(string $original, string $compressed): self
     {
-        $urlHash = hash('sha256', $original."\0".$compressed);
+        $urlHash = hash('sha256', $original . "\0" . $compressed);
 
         $media = self::query()->firstOrCreate(
             ['url_hash' => $urlHash],

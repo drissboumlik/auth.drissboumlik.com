@@ -112,7 +112,7 @@ final class UploadMediaToWsJobTest extends TestCase
         $filePath = $this->stage('cover.jpg');
 
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('Upload targets not found for '.UploadTestModel::class);
+        $this->expectExceptionMessage('Upload targets not found for ' . UploadTestModel::class);
 
         $this->makeJob($model, $uploadId, [$this->staged($filePath, 'cover.jpg')])->handle();
     }
@@ -163,7 +163,7 @@ final class UploadMediaToWsJobTest extends TestCase
     {
         Storage::fake('local');
         Http::fake([
-            config('properties.ws.url_api_internal').'/files' => Http::response([], 500),
+            config('properties.ws.url_api_internal') . '/files' => Http::response([], 500),
         ]);
         $model = UploadTestModel::query()->create();
         $uploadId = $this->createUpload($model);
@@ -213,7 +213,7 @@ final class UploadMediaToWsJobTest extends TestCase
 
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage(
-            'Upload target does not interact with media: '.UploadTestModelWithoutMedia::class,
+            'Upload target does not interact with media: ' . UploadTestModelWithoutMedia::class,
         );
 
         $job->handle();
@@ -272,7 +272,7 @@ final class UploadMediaToWsJobTest extends TestCase
     private function fakeWs(array $data): void
     {
         Http::fake([
-            config('properties.ws.url_api_internal').'/files' => Http::response(['data' => $data]),
+            config('properties.ws.url_api_internal') . '/files' => Http::response(['data' => $data]),
         ]);
     }
 
@@ -317,7 +317,7 @@ final class UploadMediaToWsJobTest extends TestCase
 
     private function cacheKey(string $uploadId): string
     {
-        return 'media-upload-'.$uploadId;
+        return 'media-upload-' . $uploadId;
     }
 }
 

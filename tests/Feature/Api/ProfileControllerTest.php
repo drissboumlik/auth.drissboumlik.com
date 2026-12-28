@@ -145,7 +145,7 @@ final class ProfileControllerTest extends TestCase
                 && $job->attribute === 'avatar'
                 && $job->params === [
                     'visibility' => 'public',
-                    'path' => 'users/'.$this->user->id,
+                    'path' => 'users/' . $this->user->id,
                 ],
         );
     }

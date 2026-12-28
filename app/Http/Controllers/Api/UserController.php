@@ -81,7 +81,7 @@ final class UserController extends Controller
                     'avatar',
                     [
                         'visibility' => 'public',
-                        'path' => 'users/'.$user->id,
+                        'path' => 'users/' . $user->id,
                     ],
                     $request->getHost(),
                     (int) Auth::id(),
@@ -146,7 +146,7 @@ final class UserController extends Controller
                     'avatar',
                     [
                         'visibility' => 'public',
-                        'path' => 'users/'.$user->id,
+                        'path' => 'users/' . $user->id,
                     ],
                     $request->getHost(),
                     (int) Auth::id(),
