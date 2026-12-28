@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
+
+final class ProfileController extends Controller
+{
+    public function show(): View
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        return view('profile', ['user' => $user]);
+    }
+}

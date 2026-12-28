@@ -2,11 +2,7 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Concerns\InteractsWithMedia;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -26,8 +22,7 @@ use Laravel\Passport\HasApiTokens;
  */
 class User extends Authenticatable implements OAuthenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, InteractsWithMedia, Notifiable;
 
     protected $hidden = [
         'password',
@@ -37,8 +32,19 @@ class User extends Authenticatable implements OAuthenticatable
     protected function casts(): array
     {
         return [
+            'avatar' => 'object',
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    protected function mediaAttributeMap(): array
+    {
+        return ['avatar' => 'single'];
+    }
+
+    public function getAvatarAttribute(mixed $value): mixed
+    {
+        return $this->resolveMediaAttribute('avatar', $value);
     }
 }
