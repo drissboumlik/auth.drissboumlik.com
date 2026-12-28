@@ -1,0 +1,30 @@
+{
+    "plugins": [
+        "prettier-plugin-blade",
+        "@prettier/plugin-php",
+        "prettier-plugin-tailwindcss"
+    ],
+    "overrides": [
+        {
+            "files": ["*.blade.php"],
+            "options": {
+                "parser": "blade",
+                "bladePhpFormatting": "safe",
+                "bladeDirectiveCase": "preserve",
+                "bladeDirectiveArgSpacing": "space",
+                "htmlWhitespaceSensitivity": "css"
+            }
+        }
+    ],
+    "tailwindStylesheet": "./resources/css/app.css",
+    "printWidth": 100,
+    "useTabs": false,
+    "singleQuote": true,
+    "trailingComma": "es5",
+    "semi": true,
+    "tabWidth": 4,
+    "bracketSpacing": true,
+    "arrowParens": "always",
+    "singleAttributePerLine": true,
+    "endOfLine": "lf"
+}

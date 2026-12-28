@@ -1,16 +1,28 @@
 <div class="logout-btn">
-    <button type="button"
+    <button
+        type="button"
         class="{{ $buttonClasses ?? 'flex min-h-12 w-full items-center justify-between gap-4 rounded-xl border border-(--line) bg-(--page) px-4 py-3 text-sm font-bold text-(--text) transition hover:border-(--danger) hover:text-(--danger) cursor-pointer' }}"
         title="Logout"
-        onclick="window.openAuthLogoutModal();">
+        onclick="window.openAuthLogoutModal()"
+    >
         <span>{{ $label ?? 'Sign out' }}</span>
         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke-linecap="round" stroke-linejoin="round"></path>
         </svg>
     </button>
-    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
+    <form
+        id="logout-form"
+        action="{{ route('logout') }}"
+        method="POST"
+        class="hidden"
+    >
         @csrf
-        <input type="hidden" name="logout_all_clients" id="logout-all-clients-input" value="0">
+        <input
+            type="hidden"
+            name="logout_all_clients"
+            id="logout-all-clients-input"
+            value="0"
+        />
     </form>
 </div>
 
@@ -23,7 +35,8 @@
 
         const wrapper = document.createElement('div');
         wrapper.id = 'auth-logout-modal-wrapper';
-        wrapper.className = 'fixed inset-0 z-50 grid place-items-center bg-black/60 p-4 backdrop-blur-sm';
+        wrapper.className =
+            'fixed inset-0 z-50 grid place-items-center bg-black/60 p-4 backdrop-blur-sm';
         wrapper.innerHTML = `
             <div class="w-full max-w-md rounded-2xl border border-(--line) bg-(--surface) p-6 shadow-[0_2rem_6rem_rgba(0,0,0,0.35)]" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title">
                 <div class="mb-4 flex items-center justify-between gap-4">
@@ -47,7 +60,11 @@
         document.body.appendChild(wrapper);
 
         wrapper.addEventListener('click', function (e) {
-            if (e.target === wrapper || e.target.closest('#auth-logout-close-btn') || e.target.closest('#auth-logout-cancel-btn')) {
+            if (
+                e.target === wrapper ||
+                e.target.closest('#auth-logout-close-btn') ||
+                e.target.closest('#auth-logout-cancel-btn')
+            ) {
                 wrapper.remove();
             }
         });

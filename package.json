@@ -4,12 +4,26 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "format:js": "prettier --write resources/js/",
+        "format:sass": "prettier --write resources/css/",
+        "format:blade": "prettier --write resources/views/",
+        "format": "prettier --write resources/js/ resources/css/ resources/views/",
+        "format:check:js": "prettier --check resources/js/",
+        "format:check:sass": "prettier --check resources/css/",
+        "format:check:blade": "prettier --check resources/views/",
+        "format:check": "prettier --check resources/js/ resources/css/ resources/views/"
     },
     "devDependencies": {
+        "@prettier/plugin-php": "^0.25.0",
         "@tailwindcss/vite": "^4.0.0",
         "concurrently": "^10.0.3",
+        "eslint-config-prettier": "^10.2.0",
+        "eslint-plugin-prettier": "^5.5.7",
         "laravel-vite-plugin": "^3.1",
+        "prettier": "^3.10.3",
+        "prettier-plugin-blade": "^3.3.3",
+        "prettier-plugin-tailwindcss": "^0.8.1",
         "tailwindcss": "^4.0.0",
         "vite": "^8.0.0"
     },

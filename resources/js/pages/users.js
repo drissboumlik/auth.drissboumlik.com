@@ -62,13 +62,15 @@ document.addEventListener('DOMContentLoaded', () => {
     let pendingDeleteUser = null;
 
     function getInitials(name) {
-        return String(name || '')
-            .trim()
-            .split(/\s+/)
-            .filter(Boolean)
-            .slice(0, 2)
-            .map((part) => part[0].toUpperCase())
-            .join('') || 'U';
+        return (
+            String(name || '')
+                .trim()
+                .split(/\s+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((part) => part[0].toUpperCase())
+                .join('') || 'U'
+        );
     }
 
     function escapeHtml(value) {
@@ -191,14 +193,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderUsers(items) {
         if (items.length === 0) {
-            listEl.innerHTML = '<p class="m-0 rounded-2xl border border-(--line) bg-(--page) p-8 text-center text-sm text-(--muted)">No users found.</p>';
+            listEl.innerHTML =
+                '<p class="m-0 rounded-2xl border border-(--line) bg-(--page) p-8 text-center text-sm text-(--muted)">No users found.</p>';
             return;
         }
 
         listEl.innerHTML = '';
         items.forEach((user) => {
             const row = document.createElement('div');
-            row.className = 'flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-(--line) bg-(--page) p-4';
+            row.className =
+                'flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-(--line) bg-(--page) p-4';
 
             const compressed = user.avatar?.compressed || user.avatar?.original || '';
             const original = user.avatar?.original || compressed;
@@ -223,15 +227,23 @@ document.addEventListener('DOMContentLoaded', () => {
                         class="cursor-pointer rounded-xl border border-(--line) bg-(--surface) px-3.5 py-1.5 text-xs font-semibold text-(--text) transition hover:border-(--accent) hover:text-(--accent)">
                         Edit
                     </button>
-                    ${user.is_current_user ? '' : `<button type="button" data-action="delete"
+                    ${
+                        user.is_current_user
+                            ? ''
+                            : `<button type="button" data-action="delete"
                         class="cursor-pointer rounded-xl border border-(--line) bg-transparent px-3.5 py-1.5 text-xs font-semibold text-(--danger) transition hover:border-(--danger)">
                         Delete
-                    </button>`}
+                    </button>`
+                    }
                 </div>
             `;
 
-            row.querySelector('[data-action="edit"]')?.addEventListener('click', () => openUserModal(user));
-            row.querySelector('[data-action="delete"]')?.addEventListener('click', () => openDeleteModal(user));
+            row.querySelector('[data-action="edit"]')?.addEventListener('click', () =>
+                openUserModal(user)
+            );
+            row.querySelector('[data-action="delete"]')?.addEventListener('click', () =>
+                openDeleteModal(user)
+            );
             listEl.appendChild(row);
         });
     }
@@ -244,7 +256,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         if (search) params.set('search', search);
 
-        listEl.innerHTML = '<p class="m-0 rounded-2xl border border-(--line) bg-(--page) p-8 text-center text-sm text-(--muted)">Loading users...</p>';
+        listEl.innerHTML =
+            '<p class="m-0 rounded-2xl border border-(--line) bg-(--page) p-8 text-center text-sm text-(--muted)">Loading users...</p>';
 
         try {
             const response = await fetch(`${usersUrl}?${params.toString()}`, {
@@ -254,7 +267,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const payload = await response.json();
             const items = Array.isArray(payload.items) ? payload.items : [];
-            const pagination = payload.pagination || { current_page: 1, last_page: 1, total: 0 };
+            const pagination = payload.pagination || {
+                current_page: 1,
+                last_page: 1,
+                total: 0,
+            };
 
             currentPage = pagination.current_page;
             lastPage = pagination.last_page;
@@ -264,14 +281,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
             renderUsers(items);
         } catch {
-            listEl.innerHTML = '<p class="m-0 rounded-2xl border border-(--danger) bg-(--page) p-8 text-center text-sm text-(--danger)">Failed to load users.</p>';
+            listEl.innerHTML =
+                '<p class="m-0 rounded-2xl border border-(--danger) bg-(--page) p-8 text-center text-sm text-(--danger)">Failed to load users.</p>';
         }
     }
 
     function startUploadPolling(uploadId) {
         if (!uploadId || !uploadStatusTemplate) return;
 
-        const statusUrl = uploadStatusTemplate.replace('__UPLOAD_ID__', encodeURIComponent(uploadId));
+        const statusUrl = uploadStatusTemplate.replace(
+            '__UPLOAD_ID__',
+            encodeURIComponent(uploadId)
+        );
         let attempts = 0;
         const maxAttempts = 20;
 
@@ -358,7 +379,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             closeUserModal();
-            showStatus(payload.message || (isEditing ? 'User updated successfully.' : 'User created successfully.'));
+            showStatus(
+                payload.message ||
+                    (isEditing ? 'User updated successfully.' : 'User created successfully.')
+            );
             loadUsers(isEditing ? currentPage : 1);
 
             if (payload.upload_id) {
@@ -375,7 +399,10 @@ document.addEventListener('DOMContentLoaded', () => {
     confirmDeleteBtn.addEventListener('click', async () => {
         if (!pendingDeleteUser) return;
 
-        const url = deleteUrlTemplate.replace('__USER_ID__', encodeURIComponent(String(pendingDeleteUser.id)));
+        const url = deleteUrlTemplate.replace(
+            '__USER_ID__',
+            encodeURIComponent(String(pendingDeleteUser.id))
+        );
         confirmDeleteBtn.disabled = true;
 
         try {
@@ -411,7 +438,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const objectUrl = URL.createObjectURL(file);
         userAvatarMediaIdInput.value = '';
         userRemoveAvatarInput.value = '0';
-        setAvatarPreview(objectUrl, objectUrl, userNameInput.value, `Selected file: ${file.name}`, true);
+        setAvatarPreview(
+            objectUrl,
+            objectUrl,
+            userNameInput.value,
+            `Selected file: ${file.name}`,
+            true
+        );
     });
 
     userRemoveAvatarBtn.addEventListener('click', () => {
@@ -429,7 +462,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         if (search) params.set('search', search);
 
-        mediaGrid.innerHTML = '<p class="col-span-full m-0 py-8 text-center text-sm text-(--muted)">Loading media...</p>';
+        mediaGrid.innerHTML =
+            '<p class="col-span-full m-0 py-8 text-center text-sm text-(--muted)">Loading media...</p>';
 
         try {
             const response = await fetch(`${mediaUrl}?${params.toString()}`, {
@@ -439,7 +473,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const payload = await response.json();
             const items = Array.isArray(payload.items) ? payload.items : [];
-            const pagination = payload.pagination || { current_page: 1, last_page: 1, total: 0 };
+            const pagination = payload.pagination || {
+                current_page: 1,
+                last_page: 1,
+                total: 0,
+            };
 
             mediaCurrentPage = pagination.current_page;
             mediaLastPage = pagination.last_page;
@@ -448,7 +486,8 @@ document.addEventListener('DOMContentLoaded', () => {
             mediaNextBtn.disabled = mediaCurrentPage >= mediaLastPage;
 
             if (items.length === 0) {
-                mediaGrid.innerHTML = '<p class="col-span-full m-0 py-8 text-center text-sm text-(--muted)">No media found.</p>';
+                mediaGrid.innerHTML =
+                    '<p class="col-span-full m-0 py-8 text-center text-sm text-(--muted)">No media found.</p>';
                 return;
             }
 
@@ -459,28 +498,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const button = document.createElement('button');
                 button.type = 'button';
-                button.className = 'group relative aspect-square cursor-pointer overflow-hidden rounded-xl border border-(--line) bg-(--page) p-0 transition hover:border-(--accent)';
+                button.className =
+                    'group relative aspect-square cursor-pointer overflow-hidden rounded-xl border border-(--line) bg-(--page) p-0 transition hover:border-(--accent)';
 
                 const img = document.createElement('img');
                 img.src = compressed;
                 img.dataset.src = original;
                 img.alt = 'Media item';
                 img.loading = 'lazy';
-                img.className = 'lazyload h-full w-full object-cover transition group-hover:scale-105';
+                img.className =
+                    'lazyload h-full w-full object-cover transition group-hover:scale-105';
                 button.appendChild(img);
 
                 button.addEventListener('click', () => {
                     userAvatarInput.value = '';
                     userRemoveAvatarInput.value = '0';
                     userAvatarMediaIdInput.value = String(item.id);
-                    setAvatarPreview(compressed, original, userNameInput.value, 'Selected from media library.', true);
+                    setAvatarPreview(
+                        compressed,
+                        original,
+                        userNameInput.value,
+                        'Selected from media library.',
+                        true
+                    );
                     closeMediaModal();
                 });
 
                 mediaGrid.appendChild(button);
             });
         } catch {
-            mediaGrid.innerHTML = '<p class="col-span-full m-0 py-8 text-center text-sm text-(--danger)">Failed to load media library.</p>';
+            mediaGrid.innerHTML =
+                '<p class="col-span-full m-0 py-8 text-center text-sm text-(--danger)">Failed to load media library.</p>';
         }
     }
 

@@ -37,13 +37,15 @@ document.addEventListener('DOMContentLoaded', () => {
     let searchTimer = null;
 
     function getInitials(name) {
-        return String(name || '')
-            .trim()
-            .split(/\s+/)
-            .filter(Boolean)
-            .slice(0, 2)
-            .map((part) => part[0].toUpperCase())
-            .join('') || 'U';
+        return (
+            String(name || '')
+                .trim()
+                .split(/\s+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((part) => part[0].toUpperCase())
+                .join('') || 'U'
+        );
     }
 
     function showStatus(message, isError = false) {
@@ -129,7 +131,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function startUploadPolling(uploadId) {
         if (!uploadId || !uploadStatusTemplate) return;
 
-        const statusUrl = uploadStatusTemplate.replace('__UPLOAD_ID__', encodeURIComponent(uploadId));
+        const statusUrl = uploadStatusTemplate.replace(
+            '__UPLOAD_ID__',
+            encodeURIComponent(uploadId)
+        );
         let attempts = 0;
         const maxAttempts = 20;
 
@@ -303,7 +308,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         if (search) params.set('search', search);
 
-        grid.innerHTML = '<p class="col-span-full m-0 py-8 text-center text-sm text-(--muted)">Loading media...</p>';
+        grid.innerHTML =
+            '<p class="col-span-full m-0 py-8 text-center text-sm text-(--muted)">Loading media...</p>';
 
         try {
             const response = await fetch(`${mediaUrl}?${params.toString()}`, {
@@ -313,7 +319,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const payload = await response.json();
             const items = Array.isArray(payload.items) ? payload.items : [];
-            const pagination = payload.pagination || { current_page: 1, last_page: 1, total: 0 };
+            const pagination = payload.pagination || {
+                current_page: 1,
+                last_page: 1,
+                total: 0,
+            };
 
             currentPage = pagination.current_page;
             lastPage = pagination.last_page;
@@ -322,7 +332,8 @@ document.addEventListener('DOMContentLoaded', () => {
             nextBtn.disabled = currentPage >= lastPage;
 
             if (items.length === 0) {
-                grid.innerHTML = '<p class="col-span-full m-0 py-8 text-center text-sm text-(--muted)">No media found.</p>';
+                grid.innerHTML =
+                    '<p class="col-span-full m-0 py-8 text-center text-sm text-(--muted)">No media found.</p>';
                 return;
             }
 
@@ -333,28 +344,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const button = document.createElement('button');
                 button.type = 'button';
-                button.className = 'group relative aspect-square cursor-pointer overflow-hidden rounded-xl border border-(--line) bg-(--page) p-0 transition hover:border-(--accent)';
+                button.className =
+                    'group relative aspect-square cursor-pointer overflow-hidden rounded-xl border border-(--line) bg-(--page) p-0 transition hover:border-(--accent)';
 
                 const img = document.createElement('img');
                 img.src = compressed;
                 img.dataset.src = original;
                 img.alt = 'Media item';
                 img.loading = 'lazy';
-                img.className = 'lazyload h-full w-full object-cover transition group-hover:scale-105';
+                img.className =
+                    'lazyload h-full w-full object-cover transition group-hover:scale-105';
                 button.appendChild(img);
 
                 button.addEventListener('click', () => {
                     if (avatarInput) avatarInput.value = '';
                     removeAvatarInput.value = '0';
                     avatarMediaIdInput.value = String(item.id);
-                    showPreview(compressed, original, 'Selected from media library (save to apply).');
+                    showPreview(
+                        compressed,
+                        original,
+                        'Selected from media library (save to apply).'
+                    );
                     closeModal();
                 });
 
                 grid.appendChild(button);
             });
         } catch {
-            grid.innerHTML = '<p class="col-span-full m-0 py-8 text-center text-sm text-(--danger)">Failed to load media library.</p>';
+            grid.innerHTML =
+                '<p class="col-span-full m-0 py-8 text-center text-sm text-(--danger)">Failed to load media library.</p>';
         }
     }
 
