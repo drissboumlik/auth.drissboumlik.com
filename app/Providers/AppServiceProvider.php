@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\PassportClient;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Passport\Passport;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +22,21 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        $this->configureModel();
+
+        $this->setupPassport();
+    }
+
+    public function setupPassport(): void
+    {
+        Passport::useClientModel(PassportClient::class);
+        Passport::authorizationView(fn (array $parameters) => response()->noContent());
+    }
+
+    private function configureModel(): void
+    {
+        Model::shouldBestrict(! app()->isProduction());
+
+        Model::unguard();
     }
 }
