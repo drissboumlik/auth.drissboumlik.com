@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
-use DOMDocument;
 use App\Models\Media;
 use App\Models\User;
 use Database\Factories\UserFactory;
+use DOMDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;

@@ -70,14 +70,18 @@ final class OAuthServerTest extends TestCase
         $user = UserFactory::new()->create();
         Passport::actingAs($user);
 
-        $response = $this->getJson(route('api.user'));
-
-        $response->assertOk()
+        $this->getJson(route('api.user'))
+            ->assertOk()
             ->assertExactJson([
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
-                'avatar' => null,
+                'message' => 'Operation succeeded!',
+                'icon' => config('ui.icons.success'),
+                'class' => config('ui.alerts.success'),
+                'user' => [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'avatar' => null,
+                ],
             ]);
     }
 
@@ -95,13 +99,18 @@ final class OAuthServerTest extends TestCase
         $this->getJson(route('api.user'))
             ->assertOk()
             ->assertExactJson([
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
-                'avatar' => [
-                    'id' => $media->getKey(),
-                    'original' => 'https://ws.test/original.png',
-                    'compressed' => 'https://ws.test/compressed.webp',
+                'message' => 'Operation succeeded!',
+                'icon' => config('ui.icons.success'),
+                'class' => config('ui.alerts.success'),
+                'user' => [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'avatar' => [
+                        'id' => $media->getKey(),
+                        'original' => 'https://ws.test/original.png',
+                        'compressed' => 'https://ws.test/compressed.webp',
+                    ],
                 ],
             ]);
     }
