@@ -10,20 +10,6 @@
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke-linecap="round" stroke-linejoin="round"></path>
         </svg>
     </button>
-    <form
-        id="logout-form"
-        action="{{ route('logout') }}"
-        method="POST"
-        class="hidden"
-    >
-        @csrf
-        <input
-            type="hidden"
-            name="logout_all_clients"
-            id="logout-all-clients-input"
-            value="0"
-        />
-    </form>
 </div>
 
 <script>
@@ -71,8 +57,29 @@
 
         wrapper.querySelector('#auth-logout-confirm-btn').addEventListener('click', function () {
             const checked = wrapper.querySelector('#auth-logout-all-checkbox').checked;
-            document.getElementById('logout-all-clients-input').value = checked ? '1' : '0';
-            document.getElementById('logout-form').submit();
+            const csrfToken =
+                document.querySelector('meta[name="csrf-token"]')?.content ||
+                @json (csrf_token());
+
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = @json (route('logout'));
+            form.className = 'hidden';
+
+            const tokenInput = document.createElement('input');
+            tokenInput.type = 'hidden';
+            tokenInput.name = '_token';
+            tokenInput.value = csrfToken;
+
+            const logoutAllInput = document.createElement('input');
+            logoutAllInput.type = 'hidden';
+            logoutAllInput.name = 'logout_all_clients';
+            logoutAllInput.value = checked ? '1' : '0';
+
+            form.appendChild(tokenInput);
+            form.appendChild(logoutAllInput);
+            document.body.appendChild(form);
+            form.submit();
         });
     };
 </script>

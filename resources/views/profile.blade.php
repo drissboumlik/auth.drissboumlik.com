@@ -330,28 +330,29 @@
                         </div>
                     </div>
                 </div>
-
-                <div
-                    class="flex flex-wrap items-center justify-between gap-4 border-t border-(--line) pt-6"
-                >
-                    <button
-                        type="submit"
-                        id="profile-submit-btn"
-                        class="flex min-h-12 min-w-44 cursor-pointer items-center justify-between gap-4 rounded-xl border border-transparent bg-(--accent) px-5 py-3 text-sm font-bold text-(--accent-ink) transition hover:-translate-y-px hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                        <span id="profile-submit-label">Save changes</span>
-                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
-                    </button>
-
-                    @include ('components.logout-button',
-                        [
-                            'buttonClasses' =>
-                                'flex min-h-12 items-center gap-2 rounded-xl border border-(--line) bg-(--page) px-4 py-3 text-sm font-semibold text-(--text) transition hover:border-(--danger) hover:text-(--danger) cursor-pointer'
-                        ])
-                </div>
             </form>
+
+            <div
+                class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-(--line) pt-6"
+            >
+                <button
+                    type="submit"
+                    id="profile-submit-btn"
+                    form="profile-form"
+                    class="flex min-h-12 min-w-44 cursor-pointer items-center justify-between gap-4 rounded-xl border border-transparent bg-(--accent) px-5 py-3 text-sm font-bold text-(--accent-ink) transition hover:-translate-y-px hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                    <span id="profile-submit-label">Save changes</span>
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </button>
+
+                @include ('components.logout-button',
+                    [
+                        'buttonClasses' =>
+                            'flex min-h-12 items-center gap-2 rounded-xl border border-(--line) bg-(--page) px-4 py-3 text-sm font-semibold text-(--text) transition hover:border-(--danger) hover:text-(--danger) cursor-pointer'
+                    ])
+            </div>
         </section>
     </main>
 

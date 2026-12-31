@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use DOMDocument;
 use App\Models\Media;
 use App\Models\User;
 use Database\Factories\UserFactory;
@@ -43,6 +44,28 @@ final class ProfileControllerTest extends TestCase
             ->assertSee($this->user->name)
             ->assertSee($this->user->email)
             ->assertSee(route('api.profile.update'));
+    }
+
+    #[Test]
+    public function profile_page_renders_logout_button_outside_profile_form_without_nested_forms(): void
+    {
+        $response = $this->get(route('profile'))->assertOk();
+        $html = $response->getContent();
+
+        $this->assertStringContainsString('form="profile-form"', $html);
+        $this->assertStringContainsString('window.openAuthLogoutModal', $html);
+        $this->assertStringContainsString(json_encode(route('logout')), $html);
+        $this->assertStringNotContainsString("getElementById('logout-form')", $html);
+
+        $dom = new DOMDocument;
+        $previous = libxml_use_internal_errors(true);
+        $dom->loadHTML($html);
+        libxml_clear_errors();
+        libxml_use_internal_errors($previous);
+
+        $profileForm = $dom->getElementById('profile-form');
+        $this->assertNotNull($profileForm);
+        $this->assertSame(0, $profileForm->getElementsByTagName('form')->length);
     }
 
     #[Test]
