@@ -1,0 +1,64 @@
+
+name: auth_db_com
+
+services:
+  app_auth:
+    environment:
+      DB_HOST: mysql_auth
+      DB_USERNAME: '${DOCKER_DB_USERNAME:-sail}'
+      DB_PASSWORD: '${DOCKER_DB_PASSWORD:-password}'
+      COMPOSER_AUTH: '{"github-oauth":{"github.com":"${GITHUB_TOKEN}"}}'
+    build:
+      context: ./.docker/app
+      dockerfile: Dockerfile
+    container_name: auth_db_com_app
+    restart: unless-stopped
+    volumes:
+      - .:/var/www/html:cached
+      - vendor_data:/var/www/html/vendor:delegated
+    networks:
+      - db_com_net
+    depends_on:
+      - mysql_auth
+
+  webserver_auth:
+    image: nginx:latest
+    container_name: auth_db_com_nginx
+    restart: unless-stopped
+    ports:
+      - '${APP_PORT:-8888}:${APP_PORT:-8888}'
+    volumes:
+      - .:/var/www/html
+      - ./.docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - db_com_net
+    depends_on:
+      - app_auth
+
+  mysql_auth:
+    image: mariadb:10
+    container_name: auth_db_com_mysql
+    restart: unless-stopped
+    ports:
+      - '3310:3306'
+    environment:
+      MYSQL_DATABASE: '${DB_DATABASE:-auth_db_com}'
+      MYSQL_USER: '${DOCKER_DB_USERNAME:-sail}'
+      MYSQL_PASSWORD: '${DOCKER_DB_PASSWORD:-password}'
+      MYSQL_ROOT_PASSWORD: '${DOCKER_DB_PASSWORD:-password}'
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - /dev/shm:/dev/shm # Use shared memory to speed up queries
+      - ./.docker/mysql/init:/docker-entrypoint-initdb.d
+    networks:
+      - db_com_net
+
+networks:
+  db_com_net:
+    name: db_com_net
+    driver: bridge
+
+volumes:
+  mysql_data:
+    driver: local
+  vendor_data:
