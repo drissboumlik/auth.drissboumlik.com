@@ -2,12 +2,14 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Api\EnvironmentController as ApiEnvironmentController;
 use App\Http\Controllers\Api\MediaController;
 use App\Http\Controllers\Api\ProfileController as ApiProfileController;
 use App\Http\Controllers\Api\UserController as ApiUserController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\EnvironmentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -27,6 +29,7 @@ Route::middleware(['cache.headers:private;no_store'])->group(function (): void {
         Route::view('/', 'home')->name('home');
         Route::get('profile', [ProfileController::class, 'show'])->name('profile');
         Route::get('users', [UserController::class, 'index'])->name('users');
+        Route::get('environment', [EnvironmentController::class, 'index'])->name('environment');
 
         Route::post('logout', [LoginController::class, 'logout'])->name('logout');
 
@@ -41,6 +44,8 @@ Route::middleware(['cache.headers:private;no_store'])->group(function (): void {
             Route::post('users', [ApiUserController::class, 'store'])->name('api.users.store');
             Route::put('users/{user}', [ApiUserController::class, 'update'])->name('api.users.update');
             Route::delete('users/{user}', [ApiUserController::class, 'destroy'])->name('api.users.destroy');
+
+            Route::post('environment', [ApiEnvironmentController::class, 'update'])->name('api.environment.update');
         });
     });
 });

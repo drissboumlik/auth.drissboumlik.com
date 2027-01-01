@@ -85,6 +85,19 @@
                         </svg>
                     </a>
 
+                    <a
+                        href="{{ route('environment') }}"
+                        class="flex min-h-12 w-full items-center justify-between gap-4 rounded-xl border border-(--line) bg-(--page) px-4 py-3 text-sm font-semibold text-(--text) transition hover:border-(--accent) hover:text-(--accent)"
+                    >
+                        <span>Environment variables</span>
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <circle cx="9" cy="7" r="2" fill="var(--page)"></circle>
+                            <circle cx="15" cy="12" r="2" fill="var(--page)"></circle>
+                            <circle cx="11" cy="17" r="2" fill="var(--page)"></circle>
+                        </svg>
+                    </a>
+
                     @include ('components.logout-button')
                 </div>
             </div>

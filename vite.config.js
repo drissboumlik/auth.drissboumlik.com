@@ -25,6 +25,7 @@ export default defineConfig({
                 'resources/js/pages/auth.js',
                 'resources/js/pages/profile.js',
                 'resources/js/pages/users.js',
+                'resources/js/pages/environment.js',
             ],
             refresh: true,
             fonts: [

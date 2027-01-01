@@ -45,6 +45,12 @@
                         Users
                     </a>
                     <a
+                        href="{{ route('environment') }}"
+                        class="inline-flex items-center gap-1.5 rounded-xl border border-(--line) bg-(--page) px-3.5 py-2 text-xs font-semibold text-(--text) transition hover:border-(--accent) hover:text-(--accent)"
+                    >
+                        Environment
+                    </a>
+                    <a
                         href="{{ route('home') }}"
                         class="inline-flex items-center gap-1.5 rounded-xl border border-(--line) bg-(--page) px-3.5 py-2 text-xs font-semibold text-(--text) transition hover:border-(--accent) hover:text-(--accent)"
                     >
